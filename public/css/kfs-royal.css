@@ -1,0 +1,2208 @@
+/* ==========================================================================
+   KFS Royal Egyptian — نظام التصميم الموحّد لمحافظة كفر الشيخ
+   ==========================================================================
+   الهوية: رسمية / حديثة / هادئة. أخضر مصري أساسي، ذهبي للتفاصيل،
+   أحمر ثانوي للتنبيهات الحرجة فقط. أسطح أوف-وايت، بلا أسود أو أبيض صريح.
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap");
+
+:root {
+    /* الأخضر المصري */
+    --kfs-green-950: #0a2924;
+    --kfs-green-900: #0e332b;
+    --kfs-green-800: #123f35;
+    --kfs-green-700: #185447;
+    --kfs-green-600: #216455;
+    --kfs-green-500: #2e7a68;
+    --kfs-green-400: #4f9483;
+    --kfs-green-300: #86b5a8;
+    --kfs-green-200: #b9d4cc;
+    --kfs-green-100: #dce9e4;
+    --kfs-green-50: #eef4f1;
+
+    /* الذهبي */
+    --kfs-gold-700: #8a6e36;
+    --kfs-gold-600: #9c7c3f;
+    --kfs-gold-500: #b8954f;
+    --kfs-gold-400: #c6a563;
+    --kfs-gold-300: #d1b574;
+    --kfs-gold-100: #efe4cb;
+    --kfs-gold-50: #f8f3e7;
+
+    /* الأحمر — ثانوي للحرج فقط */
+    --kfs-red-600: #862525;
+    --kfs-red-500: #9b2c2c;
+    --kfs-red-100: #f1d9d9;
+    --kfs-red-50: #f8eded;
+
+    /* الأسطح والحبر */
+    --kfs-paper: #faf8f2;
+    --kfs-paper-2: #f4f0e6;
+    --kfs-card: #fefdfc;
+    --kfs-ink: #202522;
+    --kfs-ink-soft: #303632;
+    --kfs-muted: #626963;
+    --kfs-line: #e9e2d2;
+    --kfs-line-strong: #dcd2bd;
+
+    /* القياسات */
+    --kfs-radius-sm: 6px;
+    --kfs-radius: 10px;
+    --kfs-radius-lg: 14px;
+    --kfs-radius-xl: 18px;
+    --kfs-shadow-xs: 0 2px 10px rgba(18, 63, 53, 0.05);
+    --kfs-shadow-sm: 0 6px 24px rgba(18, 63, 53, 0.05);
+    --kfs-shadow: 0 10px 35px rgba(18, 63, 53, 0.07);
+    --kfs-shadow-lg: 0 25px 65px rgba(18, 63, 53, 0.14);
+    --kfs-ring: 0 0 0 2px rgba(184, 149, 79, 0.55);
+    --kfs-max: 1200px;
+    --kfs-header-h: 76px;
+
+    --kfs-font: "IBM Plex Sans Arabic", "Tajawal", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --kfs-font-head: "Tajawal", "IBM Plex Sans Arabic", sans-serif;
+    --kfs-font-num: "Playfair Display", Georgia, serif;
+    --kfs-gold-line: rgba(184, 149, 79, 0.28);
+    --kfs-gold-soft: rgba(184, 149, 79, 0.14);
+    --kfs-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+    --kfs-gradient-green: linear-gradient(160deg, var(--kfs-green-800) 0%, var(--kfs-green-950) 100%);
+    --kfs-gradient-gold: linear-gradient(180deg, var(--kfs-gold-400) 0%, var(--kfs-gold-500) 100%);
+    --kfs-gradient-paper: linear-gradient(
+        180deg,
+        var(--kfs-paper) 0%,
+        var(--kfs-paper-2) 100%
+    );
+}
+
+/* --------------------------------------------------------------------------
+   إعادة ضبط
+   -------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+}
+
+body.kfs {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--kfs-font);
+    background: var(--kfs-paper);
+    color: var(--kfs-ink);
+    line-height: 1.75;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+body.kfs ::selection {
+    background: var(--kfs-green-200);
+    color: var(--kfs-green-900);
+}
+
+.kfs h1,
+.kfs h2,
+.kfs h3,
+.kfs h4,
+.kfs h5,
+.kfs h6,
+.kfs p,
+.kfs figure {
+    margin: 0;
+}
+
+.kfs a {
+    color: #fefdfc;
+    text-decoration: none;
+}
+.kfs a:hover {
+    color: #fefdfc;
+}
+
+.kfs img,
+.kfs svg {
+    display: block;
+    max-width: 100%;
+}
+
+.kfs button,
+.kfs input,
+.kfs select,
+.kfs textarea {
+    font: inherit;
+}
+
+.kfs :focus-visible {
+    outline: none;
+    box-shadow: var(--kfs-ring);
+    border-radius: var(--kfs-radius-sm);
+}
+
+.kfs-container {
+    width: 100%;
+    max-width: var(--kfs-max);
+    margin-inline: auto;
+    padding-inline: 24px;
+}
+
+.kfs-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* --------------------------------------------------------------------------
+   الزخرفة الهندسية الفرعونية المسطحة (خلفيات خفيفة)
+   -------------------------------------------------------------------------- */
+
+.kfs-pattern {
+    background-image: url("../brand/egypt-pattern.svg");
+    background-size: 160px 160px;
+    background-blend-mode: multiply;
+}
+
+.kfs-pattern-green {
+    position: relative;
+    isolation: isolate;
+}
+.kfs-pattern-green::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: url("../brand/egypt-pattern.svg");
+    background-size: 160px 160px;
+    opacity: 0.07;
+}
+
+/* --------------------------------------------------------------------------
+   الشعار
+   -------------------------------------------------------------------------- */
+
+.kfs-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: inherit;
+}
+
+.kfs-brand__mark {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: var(--kfs-gradient-green);
+    color: var(--kfs-gold-300);
+    box-shadow: var(--kfs-shadow-xs);
+    font-weight: 900;
+    font-size: 20px;
+    letter-spacing: -0.5px;
+    position: relative;
+    overflow: hidden;
+}
+
+.kfs-brand__mark::after {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 1px solid rgba(209, 181, 116, 0.45);
+    border-radius: 10px;
+}
+
+.kfs-brand__logo {
+    width: 52px;
+    height: 52px;
+    flex: 0 0 52px;
+    display: block;
+    object-fit: contain;
+    padding: 3px;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: var(--kfs-shadow-xs);
+}
+
+.kfs-brand__text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.35;
+}
+.kfs-brand__title {
+    font-weight: 800;
+    font-size: 17px;
+    letter-spacing: -0.2px;
+    color: #b8954f;
+}
+.kfs-brand__sub {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--kfs-muted);
+}
+.kfs-brand--light .kfs-brand__title {
+    color: #fefdfc;
+}
+.kfs-brand--light .kfs-brand__sub {
+    color: var(--kfs-gold-300);
+}
+
+/* --------------------------------------------------------------------------
+   الأزرار
+   -------------------------------------------------------------------------- */
+
+.kfs-btn {
+    --btn-bg: var(--kfs-green-700);
+    --btn-fg: #fefdfc;
+    --btn-bd: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 10px 22px;
+    border: 1px solid var(--btn-bd);
+    border-radius: var(--kfs-radius-sm);
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 1.2;
+    cursor: pointer;
+    transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease,
+        background 0.18s ease,
+        color 0.18s ease;
+    box-shadow: var(--kfs-shadow-xs);
+    text-align: center;
+}
+
+.kfs-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--kfs-shadow-sm);
+    color: var(--btn-fg);
+    background: var(--kfs-green-600);
+}
+
+.kfs-btn:active {
+    transform: translateY(0);
+}
+
+.kfs-btn--gold {
+    --btn-bg: var(--kfs-gradient-gold);
+    --btn-fg: #2a2208;
+}
+.kfs-btn--gold:hover {
+    background: var(--kfs-gold-400);
+}
+
+.kfs-btn--ghost {
+    --btn-bg: transparent;
+    --btn-fg: var(--kfs-green-800);
+    --btn-bd: var(--kfs-line-strong);
+    box-shadow: none;
+}
+.kfs-btn--ghost:hover {
+    background: var(--kfs-green-50);
+    --btn-bd: var(--kfs-green-300);
+    color: var(--kfs-green-800);
+}
+
+.kfs-btn--light {
+    --btn-bg: rgba(251, 250, 246, 0.12);
+    --btn-fg: #fefdfc;
+    --btn-bd: rgba(247, 244, 234, 0.35);
+    backdrop-filter: blur(6px);
+}
+.kfs-btn--light:hover {
+    background: rgba(251, 250, 246, 0.2);
+    color: #fffdf5;
+}
+
+.kfs-btn--block {
+    width: 100%;
+}
+.kfs-btn--sm {
+    min-height: 38px;
+    padding: 7px 16px;
+    font-size: 13.5px;
+}
+.kfs-btn--lg {
+    min-height: 54px;
+    padding: 14px 30px;
+    font-size: 16.5px;
+}
+
+.kfs-btn[disabled],
+.kfs-btn.is-disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* --------------------------------------------------------------------------
+   البطاقات
+   -------------------------------------------------------------------------- */
+
+.kfs-card {
+    background: var(--kfs-card);
+    border: 1px solid var(--kfs-line);
+    border-radius: var(--kfs-radius-lg);
+    box-shadow: var(--kfs-shadow-xs);
+}
+
+.kfs-card--pad {
+    padding: 26px;
+}
+.kfs-card--hover {
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+.kfs-card--hover:hover {
+    transform: translateY(-3px);
+    border-color: var(--kfs-green-200);
+    box-shadow: var(--kfs-shadow);
+}
+
+.kfs-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    color: var(--kfs-gold-600);
+    text-transform: none;
+}
+
+.kfs-eyebrow::before {
+    content: "";
+    width: 22px;
+    height: 2px;
+    background: var(--kfs-gold-500);
+    border-radius: 2px;
+}
+
+.kfs-section-title {
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--kfs-green-900);
+    line-height: 1.4;
+}
+
+.kfs-section-lead {
+    color: var(--kfs-muted);
+    font-size: 16.5px;
+    max-width: 640px;
+}
+
+.kfs-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: var(--kfs-radius-sm);
+    font-size: 12.5px;
+    font-weight: 700;
+    background: var(--kfs-green-50);
+    color: var(--kfs-green-700);
+    border: 1px solid var(--kfs-green-100);
+}
+
+.kfs-badge--gold {
+    background: var(--kfs-gold-50);
+    color: var(--kfs-gold-700);
+    border-color: var(--kfs-gold-100);
+}
+.kfs-badge--red {
+    background: var(--kfs-red-50);
+    color: var(--kfs-red-600);
+    border-color: var(--kfs-red-100);
+}
+
+/* --------------------------------------------------------------------------
+   حقول الإدخال
+   -------------------------------------------------------------------------- */
+
+.kfs-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.kfs-label {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--kfs-ink-soft);
+}
+
+.kfs-label span.kfs-req {
+    color: var(--kfs-red-500);
+}
+
+.kfs-input,
+.kfs-select,
+.kfs-textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 11px 15px;
+    background: #fefdfa;
+    border: 1px solid var(--kfs-line-strong);
+    border-radius: var(--kfs-radius);
+    color: var(--kfs-ink);
+    font-size: 15px;
+    transition:
+        border-color 0.16s ease,
+        box-shadow 0.16s ease,
+        background 0.16s ease;
+}
+
+.kfs-textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.kfs-input::placeholder,
+.kfs-textarea::placeholder {
+    color: #9aa69f;
+}
+
+.kfs-input:focus,
+.kfs-select:focus,
+.kfs-textarea:focus {
+    outline: none;
+    border-color: var(--kfs-green-400);
+    box-shadow: var(--kfs-ring);
+    background: #fffefb;
+}
+
+.kfs-input.has-error,
+.kfs-textarea.has-error {
+    border-color: var(--kfs-red-500);
+}
+
+.kfs-hint {
+    font-size: 12.5px;
+    color: var(--kfs-muted);
+}
+.kfs-error {
+    font-size: 12.5px;
+    color: var(--kfs-red-600);
+    font-weight: 600;
+}
+
+.kfs-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--kfs-ink-soft);
+}
+.kfs-check input {
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    accent-color: var(--kfs-green-600);
+}
+
+/* تنبيهات */
+.kfs-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: var(--kfs-radius);
+    border: 1px solid var(--kfs-line);
+    background: var(--kfs-paper-2);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--kfs-ink-soft);
+}
+.kfs-alert--success {
+    background: var(--kfs-green-50);
+    border-color: var(--kfs-green-200);
+    color: var(--kfs-green-800);
+}
+.kfs-alert--error {
+    background: var(--kfs-red-50);
+    border-color: var(--kfs-red-100);
+    color: var(--kfs-red-600);
+}
+.kfs-alert--gold {
+    background: var(--kfs-gold-50);
+    border-color: var(--kfs-gold-100);
+    color: var(--kfs-gold-700);
+}
+.kfs-alert__icon {
+    flex: 0 0 auto;
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   رأس الموقع العام
+   -------------------------------------------------------------------------- */
+
+.kfs-site-header {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: rgba(251, 250, 246, 0.88);
+    backdrop-filter: saturate(140%) blur(14px);
+    border-bottom: 1px solid var(--kfs-line);
+}
+
+.kfs-site-header__inner {
+    height: var(--kfs-header-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.kfs-site-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.kfs-site-nav a {
+    padding: 8px 14px;
+    border-radius: var(--kfs-radius-sm);
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--kfs-ink-soft);
+    transition:
+        background 0.16s ease,
+        color 0.16s ease;
+}
+
+.kfs-site-nav a:hover {
+    background: var(--kfs-green-50);
+    color: var(--kfs-green-800);
+}
+
+.kfs-site-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* أزرار الهيدر */
+.kfs-hdr-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 42px;
+    padding: 0 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 800;
+    white-space: nowrap;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease,
+        transform 0.18s ease, box-shadow 0.18s ease;
+}
+.kfs .kfs-hdr-btn--outline,
+.kfs-hdr-btn--outline {
+    border: 1px solid var(--kfs-line-strong);
+    background: var(--kfs-card);
+    color: var(--kfs-green-800);
+}
+.kfs-hdr-btn--outline .kfs-icon {
+    color: var(--kfs-gold-600);
+}
+.kfs .kfs-hdr-btn--outline:hover,
+.kfs-hdr-btn--outline:hover {
+    border-color: var(--kfs-green-300);
+    background: var(--kfs-green-50);
+    color: var(--kfs-green-800);
+}
+.kfs-hdr-btn--solid {
+    position: relative;
+    overflow: hidden;
+    padding-inline: 16px 5px;
+    border: 0;
+    background: var(--kfs-gradient-green);
+    color: #fefdfc;
+    box-shadow: 0 6px 16px rgba(18, 63, 53, 0.2);
+}
+.kfs-hdr-btn--solid::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 2px;
+    background: var(--kfs-gradient-gold);
+}
+.kfs-hdr-btn__chip {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: var(--kfs-gradient-gold);
+    color: #2a2208;
+    transition: transform 0.2s ease;
+}
+.kfs-hdr-btn--solid:hover {
+    color: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px rgba(18, 63, 53, 0.26);
+}
+.kfs-hdr-btn--solid:hover .kfs-hdr-btn__chip {
+    transform: translateX(-3px);
+}
+.kfs-hdr-btn:focus-visible {
+    outline: none;
+    box-shadow: var(--kfs-ring);
+}
+
+.kfs-burger {
+    display: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid var(--kfs-line-strong);
+    background: var(--kfs-card);
+    color: var(--kfs-green-800);
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+}
+
+/* --------------------------------------------------------------------------
+   الواجهة الرئيسية (Landing)
+   -------------------------------------------------------------------------- */
+
+.kfs-hero {
+    position: relative;
+    overflow: hidden;
+    background: var(--kfs-gradient-green);
+    color: #fefdfc;
+    isolation: isolate;
+}
+
+.kfs-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background-image:
+        linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.045) 25%,
+            transparent 25%,
+            transparent 75%,
+            rgba(255, 255, 255, 0.045) 75%
+        ),
+        linear-gradient(
+            45deg,
+            rgba(255, 255, 255, 0.045) 25%,
+            transparent 25%,
+            transparent 75%,
+            rgba(255, 255, 255, 0.045) 75%
+        );
+    background-size: 54px 54px;
+    background-position:
+        0 0,
+        27px 27px;
+    opacity: 0.8;
+}
+
+.kfs-hero::after {
+    content: "";
+    position: absolute;
+    width: 620px;
+    height: 620px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(184, 149, 79, 0.22) 0%,
+        transparent 66%
+    );
+    top: -260px;
+    left: -180px;
+    z-index: -1;
+}
+
+.kfs-hero__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 56px;
+    align-items: center;
+    padding-block: 15px 96px;
+}
+
+.kfs-hero__eyebrow {
+    color: var(--kfs-gold-300);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    margin-bottom: 18px;
+}
+
+.kfs-hero__eyebrow::before {
+    content: "";
+    width: 30px;
+    height: 2px;
+    background: var(--kfs-gold-400);
+    border-radius: 2px;
+}
+
+.kfs-hero h1 {
+    font-size: clamp(32px, 4.4vw, 52px);
+    line-height: 1.28;
+    font-weight: 900;
+    letter-spacing: -1px;
+    color: #fbf9f1;
+}
+
+.kfs-hero h1 em {
+    font-style: normal;
+    color: var(--kfs-gold-300);
+    position: relative;
+}
+
+.kfs-hero__lead {
+    margin-top: 20px;
+    max-width: 560px;
+    font-size: 17.5px;
+    line-height: 1.9;
+    color: #d9e4de;
+}
+
+.kfs-hero__actions {
+    margin-top: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.kfs-hero__meta {
+    margin-top: 34px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 26px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(247, 244, 234, 0.16);
+}
+
+.kfs-hero__meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.kfs-hero__meta-item strong {
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--kfs-gold-300);
+}
+.kfs-hero__meta-item span {
+    font-size: 12.5px;
+    color: #c6d5ce;
+    font-weight: 600;
+}
+
+/* بطاقة الأنظمة داخل الهيرو */
+.kfs-systems-mini {
+    display: grid;
+    gap: 14px;
+    padding: 22px;
+    border-radius: var(--kfs-radius-xl);
+    background: rgba(251, 250, 246, 0.07);
+    border: 1px solid rgba(247, 244, 234, 0.16);
+    box-shadow: 0 30px 60px rgba(5, 25, 18, 0.3);
+}
+
+.kfs-systems-mini__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 6px;
+}
+.kfs-systems-mini__head strong {
+    font-size: 14.5px;
+    color: #fefdfc;
+}
+.kfs-systems-mini__head span {
+    font-size: 11.5px;
+    color: var(--kfs-gold-300);
+    font-weight: 700;
+}
+
+.kfs-mini-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: var(--kfs-radius);
+    background: rgba(251, 250, 246, 0.07);
+    border: 1px solid rgba(247, 244, 234, 0.12);
+    color: #fefdfc;
+    transition:
+        background 0.18s ease,
+        transform 0.18s ease,
+        border-color 0.18s ease;
+}
+
+.kfs-mini-row:hover {
+    background: rgba(251, 250, 246, 0.13);
+    border-color: rgba(209, 181, 116, 0.4);
+    transform: translateX(-3px);
+    color: #fffdf6;
+}
+
+.kfs-mini-row__icon {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    background: rgba(209, 181, 116, 0.16);
+    color: var(--kfs-gold-300);
+}
+.kfs-mini-row__body {
+    flex: 1;
+    min-width: 0;
+}
+.kfs-mini-row__body strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 800;
+}
+.kfs-mini-row__body span {
+    display: block;
+    font-size: 11.5px;
+    color: #c6d5ce;
+}
+.kfs-mini-row__arrow {
+    color: var(--kfs-gold-300);
+    opacity: 0.8;
+}
+
+/* شريط الثقة */
+.kfs-strip {
+    background: var(--kfs-paper-2);
+    border-bottom: 1px solid var(--kfs-line);
+}
+.kfs-strip__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px 34px;
+    padding-block: 18px;
+}
+.kfs-strip__item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--kfs-ink-soft);
+}
+.kfs-strip__item svg {
+    color: var(--kfs-green-500);
+}
+
+/* الأقسام */
+.kfs-section {
+    padding-block: 84px;
+}
+.kfs-section--tight {
+    padding-block: 64px;
+}
+.kfs-section--paper {
+    background: var(--kfs-paper-2);
+    border-block: 1px solid var(--kfs-line);
+}
+
+.kfs-section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 44px;
+}
+.kfs-section-head__text {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* شبكة الأنظمة */
+.kfs-system-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.kfs-system-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 30px 28px;
+    background: var(--kfs-card);
+    border: 1px solid var(--kfs-line);
+    border-radius: var(--kfs-radius-lg);
+    box-shadow: var(--kfs-shadow-xs);
+    overflow: hidden;
+    transition:
+        transform 0.22s ease,
+        box-shadow 0.22s ease,
+        border-color 0.22s ease;
+}
+
+.kfs-system-card::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 4px;
+    background: var(--kfs-gradient-gold);
+    opacity: 0.85;
+}
+
+.kfs-system-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--kfs-green-200);
+    box-shadow: var(--kfs-shadow);
+}
+
+.kfs-system-card__icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    background: var(--kfs-green-50);
+    border: 1px solid var(--kfs-green-100);
+    color: var(--kfs-green-700);
+}
+
+.kfs-system-card h3 {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--kfs-green-900);
+}
+.kfs-system-card p {
+    font-size: 14.5px;
+    color: var(--kfs-muted);
+    line-height: 1.85;
+}
+
+.kfs-system-card__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+.kfs-system-card__list li {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--kfs-ink-soft);
+}
+.kfs-system-card__list svg {
+    flex: 0 0 16px;
+    color: var(--kfs-green-500);
+}
+
+.kfs-system-card__foot {
+    margin-top: auto;
+    padding-top: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+/* المزايا */
+.kfs-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.kfs-feature {
+    padding: 24px 22px;
+    border-radius: var(--kfs-radius-lg);
+    background: var(--kfs-card);
+    border: 1px solid var(--kfs-line);
+}
+.kfs-feature__icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: var(--kfs-gold-50);
+    color: var(--kfs-gold-600);
+    margin-bottom: 14px;
+}
+.kfs-feature h4 {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--kfs-green-900);
+    margin-bottom: 6px;
+}
+.kfs-feature p {
+    font-size: 13.5px;
+    color: var(--kfs-muted);
+    line-height: 1.8;
+}
+
+/* خطوات */
+.kfs-steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+    counter-reset: step;
+}
+.kfs-step {
+    position: relative;
+    padding: 26px 22px 22px;
+    border-radius: var(--kfs-radius-lg);
+    background: var(--kfs-card);
+    border: 1px solid var(--kfs-line);
+    counter-increment: step;
+}
+.kfs-step::before {
+    content: counter(step, arabic-indic);
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--kfs-gradient-green);
+    color: var(--kfs-gold-300);
+    font-weight: 900;
+    font-size: 18px;
+    margin-bottom: 14px;
+    box-shadow: var(--kfs-shadow-xs);
+}
+.kfs-step h4 {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--kfs-green-900);
+    margin-bottom: 5px;
+}
+.kfs-step p {
+    font-size: 13px;
+    color: var(--kfs-muted);
+    line-height: 1.75;
+}
+
+/* نداء الختام */
+.kfs-cta {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--kfs-radius-xl);
+    background: var(--kfs-gradient-green);
+    color: #fefdfc;
+    padding: 54px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 36px;
+}
+.kfs-cta::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.05) 25%,
+            transparent 25%,
+            transparent 75%,
+            rgba(255, 255, 255, 0.05) 75%
+        ),
+        linear-gradient(
+            45deg,
+            rgba(255, 255, 255, 0.05) 25%,
+            transparent 25%,
+            transparent 75%,
+            rgba(255, 255, 255, 0.05) 75%
+        );
+    background-size: 44px 44px;
+    background-position:
+        0 0,
+        22px 22px;
+    pointer-events: none;
+}
+.kfs-cta__text {
+    position: relative;
+    max-width: 640px;
+}
+.kfs-cta h2 {
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    color: #fbf9f1;
+}
+.kfs-cta p {
+    margin-top: 10px;
+    color: #d9e4de;
+    font-size: 15.5px;
+}
+.kfs-cta__actions {
+    position: relative;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* تذييل الموقع */
+.kfs-site-footer {
+    background: var(--kfs-green-950);
+    color: #c9d6d0;
+    padding-block: 58px 30px;
+    margin-top: 0;
+}
+.kfs-footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 38px;
+    border-bottom: 1px solid rgba(201, 214, 208, 0.14);
+}
+.kfs-footer-col h5 {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--kfs-gold-300);
+    margin-bottom: 14px;
+    letter-spacing: 0.2px;
+}
+.kfs-footer-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+.kfs-footer-col a {
+    font-size: 13.5px;
+    color: #c9d6d0;
+}
+.kfs-footer-col a:hover {
+    color: var(--kfs-gold-300);
+}
+.kfs-footer-about {
+    font-size: 13.5px;
+    line-height: 1.9;
+    color: #a9bbb4;
+    max-width: 320px;
+    margin-top: 16px;
+}
+.kfs-footer-bottom {
+    padding-top: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12.5px;
+    color: #8fa39b;
+}
+
+/* --------------------------------------------------------------------------
+   صفحات الدخول والتسجيل
+   -------------------------------------------------------------------------- */
+
+.kfs-auth {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    background: var(--kfs-paper);
+}
+
+.kfs-auth__aside {
+    position: relative;
+    overflow: hidden;
+    background: var(--kfs-gradient-green);
+    color: #fefdfc;
+    padding: 52px 54px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 40px;
+}
+.kfs-auth__aside::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.045) 25%,
+            transparent 25%,
+            transparent 75%,
+            rgba(255, 255, 255, 0.045) 75%
+        ),
+        linear-gradient(
+            45deg,
+            rgba(255, 255, 255, 0.045) 25%,
+            transparent 25%,
+            transparent 75%,
+            rgba(255, 255, 255, 0.045) 75%
+        );
+    background-size: 48px 48px;
+    background-position:
+        0 0,
+        24px 24px;
+    pointer-events: none;
+}
+.kfs-auth__aside > * {
+    position: relative;
+}
+.kfs-auth__aside h2 {
+    font-size: clamp(26px, 3vw, 38px);
+    font-weight: 900;
+    line-height: 1.4;
+    letter-spacing: -0.6px;
+    max-width: 460px;
+}
+.kfs-auth__aside h2 em {
+    font-style: normal;
+    color: var(--kfs-gold-300);
+}
+.kfs-auth__aside p {
+    color: #d3e0da;
+    font-size: 15.5px;
+    max-width: 430px;
+    margin-top: 16px;
+}
+.kfs-auth__points {
+    list-style: none;
+    margin: 30px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.kfs-auth__points li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 14px;
+    color: #e3ece7;
+}
+.kfs-auth__points svg {
+    flex: 0 0 20px;
+    color: var(--kfs-gold-300);
+    margin-top: 3px;
+}
+.kfs-auth__foot {
+    font-size: 12.5px;
+    color: #a9bbb4;
+}
+
+.kfs-auth__main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 24px;
+}
+.kfs-auth-card {
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+.kfs-auth-card__head {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.kfs-auth-card__head h1 {
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--kfs-green-900);
+    letter-spacing: -0.4px;
+}
+.kfs-auth-card__head p {
+    font-size: 14px;
+    color: var(--kfs-muted);
+}
+.kfs-auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.kfs-auth-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+.kfs-auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--kfs-muted);
+}
+.kfs-auth-divider::before,
+.kfs-auth-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--kfs-line);
+}
+.kfs-auth-alt {
+    font-size: 13.5px;
+    color: var(--kfs-muted);
+    text-align: center;
+}
+.kfs-auth-alt a {
+    font-weight: 800;
+}
+
+/* زر الدخول الرئيسي */
+.kfs-login-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 56px;
+    padding: 8px 8px 8px 8px;
+    border: 0;
+    border-radius: var(--kfs-radius);
+    background: var(--kfs-gradient-green);
+    color: #fefdfc;
+    font: inherit;
+    font-weight: 800;
+    font-size: 16.5px;
+    cursor: pointer;
+    overflow: hidden;
+    box-shadow:
+        0 10px 24px rgba(18, 63, 53, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.kfs-login-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: var(--kfs-gradient-gold);
+}
+.kfs-login-btn__icon,
+.kfs-login-btn__arrow {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    border-radius: 11px;
+}
+.kfs-login-btn__icon {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--kfs-gold-300);
+}
+.kfs-login-btn__arrow {
+    background: var(--kfs-gradient-gold);
+    color: #2a2208;
+    transition: transform 0.2s ease;
+}
+.kfs-login-btn__label {
+    flex: 1;
+    text-align: center;
+}
+.kfs-login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 14px 30px rgba(18, 63, 53, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.kfs-login-btn:hover .kfs-login-btn__arrow {
+    transform: translateX(-4px);
+}
+.kfs-login-btn:active {
+    transform: translateY(0);
+}
+.kfs-login-btn:focus-visible {
+    outline: none;
+    box-shadow: var(--kfs-ring), 0 10px 24px rgba(18, 63, 53, 0.22);
+}
+
+/* طلب حساب جديد */
+.kfs-register-cta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px dashed var(--kfs-line-strong);
+    border-radius: var(--kfs-radius);
+    background: var(--kfs-card);
+    color: var(--kfs-ink);
+    transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+}
+.kfs-register-cta:hover {
+    border-style: solid;
+    border-color: var(--kfs-gold-500);
+    background: var(--kfs-gold-50);
+    color: var(--kfs-ink);
+    transform: translateY(-1px);
+}
+.kfs-register-cta__icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    border-radius: 12px;
+    background: var(--kfs-green-50);
+    color: var(--kfs-green-700);
+}
+.kfs-register-cta__text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.45;
+}
+.kfs-register-cta__title {
+    font-weight: 800;
+    font-size: 14.5px;
+}
+.kfs-register-cta__sub {
+    font-size: 12.5px;
+    color: var(--kfs-muted);
+}
+.kfs-register-cta__arrow {
+    color: var(--kfs-gold-600);
+    transition: transform 0.2s ease;
+}
+.kfs-register-cta:hover .kfs-register-cta__arrow {
+    transform: translateX(-4px);
+}
+
+/* الدخول السريع بحسابات الاختبار (بيئة التطوير) */
+.kfs-quick {
+    border: 1px solid var(--kfs-line);
+    border-radius: var(--kfs-radius);
+    background: var(--kfs-paper-2);
+    padding: 10px 12px 12px;
+}
+.kfs-quick__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--kfs-green-800);
+    list-style: none;
+}
+.kfs-quick__head::-webkit-details-marker {
+    display: none;
+}
+.kfs-quick__head > span:first-child {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.kfs-quick__badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: var(--kfs-radius-sm);
+    background: var(--kfs-red-50);
+    color: var(--kfs-red-600);
+}
+.kfs-quick__group {
+    margin-top: 10px;
+}
+.kfs-quick__label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--kfs-muted);
+}
+.kfs-quick__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+    gap: 6px;
+}
+.kfs-quick__grid form {
+    margin: 0;
+}
+.kfs-quick__btn {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+    padding: 7px 10px;
+    border: 1px solid var(--kfs-line);
+    border-radius: var(--kfs-radius-sm);
+    background: var(--kfs-card);
+    font: inherit;
+    cursor: pointer;
+    text-align: start;
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+.kfs-quick__btn:hover {
+    border-color: var(--kfs-green-400);
+    background: var(--kfs-green-50);
+}
+.kfs-quick__name {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--kfs-ink);
+}
+.kfs-quick__user {
+    font-size: 11px;
+    color: var(--kfs-muted);
+    direction: ltr;
+}
+
+.kfs-auth-note {
+    display: flex;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: var(--kfs-radius);
+    background: var(--kfs-gold-50);
+    border: 1px solid var(--kfs-gold-100);
+    font-size: 12.5px;
+    color: var(--kfs-gold-700);
+    line-height: 1.7;
+}
+
+/* صفحة انتظار التفعيل */
+.kfs-status-page {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 32px 20px;
+    background: var(--kfs-gradient-paper);
+}
+.kfs-status-card {
+    width: 100%;
+    max-width: 560px;
+    text-align: center;
+    padding: 48px 40px;
+    background: var(--kfs-card);
+    border: 1px solid var(--kfs-line);
+    border-radius: var(--kfs-radius-xl);
+    box-shadow: var(--kfs-shadow);
+}
+.kfs-status-card__icon {
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 20px;
+    border-radius: 22px;
+    display: grid;
+    place-items: center;
+    background: var(--kfs-gold-50);
+    border: 1px solid var(--kfs-gold-100);
+    color: var(--kfs-gold-600);
+}
+.kfs-status-card h1 {
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--kfs-green-900);
+}
+.kfs-status-card p {
+    margin-top: 12px;
+    color: var(--kfs-muted);
+    font-size: 15px;
+    line-height: 1.9;
+}
+.kfs-status-card__actions {
+    margin-top: 26px;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* --------------------------------------------------------------------------
+   بوابة المستخدم / لوحة الأنظمة
+   -------------------------------------------------------------------------- */
+
+.kfs-portal {
+    min-height: 100vh;
+    background: var(--kfs-gradient-paper);
+}
+
+.kfs-portal-header {
+    background: var(--kfs-card);
+    border-bottom: 1px solid var(--kfs-line);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+.kfs-portal-header__inner {
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding-block: 10px;
+}
+.kfs-portal-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.kfs-portal-nav a {
+    padding: 8px 14px;
+    border-radius: var(--kfs-radius-sm);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--kfs-ink-soft);
+}
+.kfs-portal-nav a:hover {
+    background: var(--kfs-green-50);
+    color: var(--kfs-green-800);
+}
+.kfs-portal-nav a.is-active {
+    background: var(--kfs-green-50);
+    color: var(--kfs-green-800);
+}
+
+.kfs-user-chip {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 6px 12px 6px 6px;
+    border: 1px solid var(--kfs-line);
+    border-radius: var(--kfs-radius-sm);
+    background: var(--kfs-paper);
+}
+.kfs-avatar {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--kfs-gradient-green);
+    color: var(--kfs-gold-300);
+    font-weight: 900;
+    font-size: 15px;
+}
+.kfs-user-chip__meta {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+}
+.kfs-user-chip__meta strong {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--kfs-ink);
+}
+.kfs-user-chip__meta span {
+    font-size: 11px;
+    color: var(--kfs-muted);
+}
+
+.kfs-portal-main {
+    padding-block: 40px 60px;
+}
+
+.kfs-welcome {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+}
+.kfs-welcome h1 {
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 900;
+    color: var(--kfs-green-900);
+    letter-spacing: -0.4px;
+}
+.kfs-welcome p {
+    margin-top: 6px;
+    color: var(--kfs-muted);
+    font-size: 15px;
+}
+
+.kfs-access-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px 20px;
+    border-radius: var(--kfs-radius-lg);
+    background: var(--kfs-gold-50);
+    border: 1px solid var(--kfs-gold-100);
+    color: var(--kfs-gold-700);
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+.kfs-access-banner svg {
+    flex: 0 0 22px;
+    margin-top: 2px;
+}
+
+.kfs-launcher-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 22px;
+}
+
+.kfs-launcher {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 28px;
+    background: var(--kfs-card);
+    border: 1px solid var(--kfs-line);
+    border-radius: var(--kfs-radius-lg);
+    box-shadow: var(--kfs-shadow-xs);
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+    overflow: hidden;
+}
+.kfs-launcher::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 4px;
+    background: var(--kfs-gradient-gold);
+}
+.kfs-launcher:hover {
+    transform: translateY(-3px);
+    border-color: var(--kfs-green-200);
+    box-shadow: var(--kfs-shadow);
+}
+.kfs-launcher__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+}
+.kfs-launcher__icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+    background: var(--kfs-green-50);
+    border: 1px solid var(--kfs-green-100);
+    color: var(--kfs-green-700);
+}
+.kfs-launcher h3 {
+    font-size: 18.5px;
+    font-weight: 800;
+    color: var(--kfs-green-900);
+}
+.kfs-launcher p {
+    font-size: 13.5px;
+    color: var(--kfs-muted);
+    line-height: 1.8;
+}
+.kfs-launcher__foot {
+    margin-top: auto;
+    padding-top: 6px;
+}
+
+.kfs-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+    margin-bottom: 34px;
+}
+.kfs-stat {
+    padding: 20px 22px;
+    background: var(--kfs-card);
+    border: 1px solid var(--kfs-line);
+    border-radius: var(--kfs-radius);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.kfs-stat__icon {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: var(--kfs-green-50);
+    color: var(--kfs-green-700);
+}
+.kfs-stat__body {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.35;
+}
+.kfs-stat__body strong {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--kfs-green-900);
+}
+.kfs-stat__body span {
+    font-size: 12.5px;
+    color: var(--kfs-muted);
+    font-weight: 600;
+}
+
+/* صفحة الملف الشخصي */
+.kfs-profile-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+.kfs-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+.kfs-form-grid .kfs-field--full {
+    grid-column: 1 / -1;
+}
+.kfs-form-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+}
+
+.kfs-meta-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+.kfs-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 13px 0;
+    border-bottom: 1px dashed var(--kfs-line);
+    font-size: 13.5px;
+}
+.kfs-meta-row:last-child {
+    border-bottom: 0;
+}
+.kfs-meta-row span {
+    color: var(--kfs-muted);
+}
+.kfs-meta-row strong {
+    color: var(--kfs-ink);
+    font-weight: 700;
+    text-align: left;
+}
+
+/* --------------------------------------------------------------------------
+   الأدوات المساعدة
+   -------------------------------------------------------------------------- */
+
+.kfs-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.kfs-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.kfs-mt-2 {
+    margin-top: 8px;
+}
+.kfs-mt-3 {
+    margin-top: 14px;
+}
+.kfs-mt-4 {
+    margin-top: 22px;
+}
+.kfs-mt-5 {
+    margin-top: 34px;
+}
+.kfs-text-muted {
+    color: var(--kfs-muted);
+}
+.kfs-text-gold {
+    color: var(--kfs-gold-600);
+}
+.kfs-text-green {
+    color: var(--kfs-green-700);
+}
+.kfs-small {
+    font-size: 12.5px;
+}
+.kfs-center {
+    text-align: center;
+}
+.kfs-hidden {
+    display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   الاستجابة
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1080px) {
+    .kfs-hero__inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding-block: 64px 72px;
+    }
+    .kfs-system-grid {
+        grid-template-columns: 1fr;
+    }
+    .kfs-feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .kfs-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .kfs-footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+    .kfs-auth {
+        grid-template-columns: 1fr;
+    }
+    .kfs-auth__aside {
+        display: none;
+    }
+    .kfs-profile-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 860px) {
+    .kfs-site-nav {
+        display: none;
+    }
+    .kfs-burger {
+        display: inline-flex;
+    }
+    .kfs-site-nav.is-open {
+        display: flex;
+        position: absolute;
+        inset-inline: 16px;
+        top: calc(var(--kfs-header-h) - 6px);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding: 14px;
+        background: var(--kfs-card);
+        border: 1px solid var(--kfs-line);
+        border-radius: var(--kfs-radius-lg);
+        box-shadow: var(--kfs-shadow);
+    }
+    .kfs-site-nav.is-open a {
+        padding: 11px 14px;
+    }
+    .kfs-site-nav.is-open + .kfs-site-actions {
+        display: none;
+    }
+    .kfs-section {
+        padding-block: 58px;
+    }
+    .kfs-section-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+    .kfs-cta {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 38px 28px;
+    }
+    .kfs-portal-nav {
+        display: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .kfs-container {
+        padding-inline: 18px;
+    }
+    .kfs-feature-grid,
+    .kfs-steps {
+        grid-template-columns: 1fr;
+    }
+    .kfs-footer-grid {
+        grid-template-columns: 1fr;
+    }
+    .kfs-form-grid {
+        grid-template-columns: 1fr;
+    }
+    .kfs-hero__meta {
+        gap: 18px;
+    }
+    .kfs-site-actions .kfs-btn--ghost,
+    .kfs-site-actions .kfs-hdr-btn--outline {
+        display: none;
+    }
+    .kfs-status-card {
+        padding: 34px 22px;
+    }
+    .kfs-user-chip__meta {
+        display: none;
+    }
+}
+
+/* ==========================================================================
+   هوية «رابط» — الخط الذهبي الرفيع، الإطار الفرعوني، شريط الهوية الحكومية
+   ========================================================================== */
+:where(.kfs) :where(h1, h2, h3, h4, h5, h6, .kfs-btn, label, th) { font-family: var(--kfs-font-head); }
+:where(.kfs) :where(h1, h2, h3) { color: var(--kfs-green-800); }
+body.kfs { font-size: 15px; line-height: 1.8; }
+body.kfs ::selection { background: var(--kfs-gold-soft); color: var(--kfs-green-950); }
+.kfs :focus-visible { box-shadow: none; outline: 2px solid var(--kfs-gold-500); outline-offset: 2px; }
+.kfs-num, .kfs-stat__value, .kfs-kpi__value { font-family: var(--kfs-font-num); font-variant-numeric: lining-nums; }
+
+/* شريط الهوية الحكومية */
+.kfs-idbar {
+    height: 34px;
+    background: var(--kfs-green-950);
+    color: rgba(254, 253, 252, 0.78);
+    font-size: 12px;
+    border-bottom: 1px solid var(--kfs-gold-line);
+}
+.kfs-idbar__inner { display: flex; align-items: center; justify-content: space-between; gap: 14px; height: 100%; white-space: nowrap; overflow: hidden; }
+.kfs-idbar__side { display: flex; align-items: center; gap: 12px; }
+.kfs-idbar strong { color: #fefdfc; font-family: var(--kfs-font-head); font-weight: 700; }
+.kfs-idbar__gold { color: var(--kfs-gold-300); }
+.kfs-idbar__sep { width: 1px; height: 12px; background: var(--kfs-gold-line); }
+.kfs-flag { display: inline-flex; flex-direction: column; width: 18px; height: 12px; border: 1px solid rgba(254, 253, 252, 0.25); }
+.kfs-flag i { flex: 1; display: block; }
+.kfs-flag i:nth-child(1) { background: #b4232a; }
+.kfs-flag i:nth-child(2) { background: #f4f0e6; }
+.kfs-flag i:nth-child(3) { background: #1d1f1e; }
+@media (max-width: 640px) { .kfs-idbar__end { display: none; } }
+
+/* الكورنيش الفرعوني (خطان ذهبيان) */
+.kfs-cornice { position: relative; height: 12px; }
+.kfs-cornice::before, .kfs-cornice::after { content: ""; position: absolute; left: 0; right: 0; height: 1px; background: var(--kfs-gold-500); }
+.kfs-cornice::before { top: 3px; }
+.kfs-cornice::after { bottom: 3px; }
+.kfs-cornice.is-soft::before, .kfs-cornice.is-soft::after { background: var(--kfs-gold-line); }
+
+/* الخط الذهبي العلوي على البطاقات بدل الظلال الثقيلة */
+.kfs-card, .kfs-auth-card, .kfs-system-card, .kfs-feature, .kfs-step, .kfs-stat {
+    border-color: var(--kfs-line) !important;
+    box-shadow: var(--kfs-shadow-sm);
+}
+.kfs-auth-card { position: relative; }
+.kfs-auth-card::after {
+    content: ""; position: absolute; top: 0; left: 25%; right: 25%; height: 3px; background: var(--kfs-gold-500);
+}
+
+/* حاوية الأيقونة الفرعونية: إطار هندسي بدل الدائرة الملونة */
+.kfs-eg-icon {
+    position: relative; display: inline-grid; place-items: center;
+    width: 48px; height: 48px; flex: 0 0 48px;
+    border: 1px solid var(--kfs-gold-line); border-radius: var(--kfs-radius-sm);
+    background: var(--kfs-card); color: var(--kfs-green-800);
+}
+.kfs-eg-icon::after { content: ""; position: absolute; top: -1px; left: 30%; right: 30%; height: 2px; background: var(--kfs-gold-500); }
+
+/* الأزرار بنفَس «رابط»: زوايا حادة، بلا تدرّجات صاخبة */
+.kfs-btn { border-radius: var(--kfs-radius-sm); font-weight: 700; letter-spacing: 0; box-shadow: none; }
+.kfs-btn:hover { box-shadow: var(--kfs-shadow-xs); }
+.kfs-btn--gold { --btn-bg: var(--kfs-gold-500); --btn-fg: #fefdfc; }
+.kfs-btn--gold:hover { background: var(--kfs-gold-600); color: #fefdfc; }
+.kfs-login-btn, .kfs-register-cta, .kfs-quick, .kfs-hdr-btn { border-radius: var(--kfs-radius-sm); }
+.kfs-login-btn { background: var(--kfs-green-800); box-shadow: none; }
+.kfs-login-btn:hover { background: var(--kfs-green-700); box-shadow: var(--kfs-shadow-sm); }
+.kfs-login-btn__icon, .kfs-login-btn__arrow, .kfs-hdr-btn__chip, .kfs-register-cta__icon { border-radius: 4px; }
+.kfs-login-btn__arrow, .kfs-hdr-btn__chip { background: var(--kfs-gold-500); color: #fefdfc; }
+.kfs-hdr-btn--solid { background: var(--kfs-green-800); box-shadow: none; }
+.kfs-hdr-btn--solid:hover { background: var(--kfs-green-700); }
+.kfs-register-cta__icon { background: transparent; border: 1px solid var(--kfs-gold-line); color: var(--kfs-green-800); }
+
+/* زر «بياناتي» */
+.kfs .kfs-profile-btn {
+    display: inline-flex; align-items: center; gap: 12px;
+    min-width: 220px; padding: 8px 10px 8px 14px;
+    border: 1px solid var(--kfs-gold-line); border-radius: var(--kfs-radius-sm);
+    background: var(--kfs-card); color: var(--kfs-green-800);
+    position: relative;
+    transition: border-color 0.3s var(--kfs-ease), background 0.3s var(--kfs-ease), box-shadow 0.3s var(--kfs-ease);
+}
+.kfs .kfs-profile-btn::after {
+    content: ""; position: absolute; top: -1px; right: 18px; width: 36px; height: 2px; background: var(--kfs-gold-500);
+}
+.kfs-profile-btn__icon {
+    display: grid; place-items: center; width: 38px; height: 38px; flex: 0 0 38px;
+    border-radius: 4px; background: var(--kfs-green-800); color: var(--kfs-gold-300);
+}
+.kfs-profile-btn__text { flex: 1; display: flex; flex-direction: column; line-height: 1.35; }
+.kfs-profile-btn__title { font-family: var(--kfs-font-head); font-weight: 800; font-size: 14.5px; color: var(--kfs-green-800); }
+.kfs-profile-btn__sub { font-size: 11.5px; color: var(--kfs-muted); }
+.kfs-profile-btn__arrow { color: var(--kfs-gold-500); transition: transform 0.3s var(--kfs-ease); }
+.kfs .kfs-profile-btn:hover { border-color: var(--kfs-gold-500); background: var(--kfs-gold-50); color: var(--kfs-green-800); box-shadow: var(--kfs-shadow-sm); }
+.kfs .kfs-profile-btn:hover .kfs-profile-btn__arrow { transform: translateX(-4px); }
+
+/* نداء الختام بهوية «رابط» */
+.kfs-cta {
+    border-radius: var(--kfs-radius-lg);
+    background: var(--kfs-green-950);
+    border: 1px solid var(--kfs-gold-line);
+    padding: 56px 52px 48px;
+    isolation: isolate;
+}
+.kfs-cta::before {
+    background-image: url("../brand/egypt-pattern.svg");
+    background-size: 160px 160px;
+    opacity: 0.07;
+    z-index: -1;
+}
+.kfs-cta::after {
+    content: ""; position: absolute; top: 0; left: 25%; right: 25%; height: 3px; background: var(--kfs-gold-500);
+}
+.kfs-cta__frame {
+    position: absolute; inset: 10px; border: 1px solid var(--kfs-gold-line); border-radius: 10px; pointer-events: none;
+}
+.kfs-cta__line {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 10px;
+    color: var(--kfs-gold-300); font-size: 13px; font-weight: 700; font-family: var(--kfs-font-head);
+}
+.kfs-cta__line::before { content: ""; width: 44px; height: 1px; background: var(--kfs-gold-500); }
+.kfs-cta__num { font-family: var(--kfs-font-num); color: var(--kfs-gold-500); font-size: 17px; }
+.kfs .kfs-cta h2 { color: #fefdfc; font-weight: 800; letter-spacing: 0; }
+.kfs .kfs-cta h2 em { font-style: normal; color: var(--kfs-gold-300); }
+.kfs-cta p { color: rgba(254, 253, 252, 0.72); }
+.kfs-cta__rule { display: block; width: 56px; height: 2px; margin-top: 18px; background: var(--kfs-gold-500); }

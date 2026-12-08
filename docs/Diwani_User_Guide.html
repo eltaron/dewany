@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل استخدام ديواني — الحسابات والصلاحيات</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  --green-950: #0a2924;
+  --green-900: #0e332b;
+  --green-700: #185447;
+  --green-600: #216455;
+  --green-300: #86b5a8;
+  --green-200: #b9d4cc;
+  --green-50: #eef4f1;
+  --gold-700: #7d6331;
+  --gold-500: #b8954f;
+  --gold-300: #d1b574;
+  --gold-50: #f8f3e7;
+  --red-500: #9b2c2c;
+  --paper: #faf8f2;
+  --paper-2: #f2ede1;
+  --card: #fefdfc;
+  --ink: #202522;
+  --muted: #555c56;
+  --line: #e2d9c4;
+}
+
+body {
+  font-family: 'IBM Plex Sans Arabic', Tahoma, sans-serif;
+  color: var(--ink);
+  direction: rtl;
+}
+
+section {
+  padding: 128px;
+  background: var(--paper);
+  direction: rtl;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+section.alt { background: var(--paper-2); }
+
+section.dark {
+  background: var(--green-900);
+  color: var(--green-50);
+}
+
+h1, h2, h3 {
+  font-family: 'Tajawal', Tahoma, sans-serif;
+  color: var(--green-900);
+}
+
+h1 { font-size: 112px; font-weight: 900; line-height: 1.2; }
+h2 { font-size: 64px; font-weight: 800; line-height: 1.25; }
+h3 { font-size: 40px; font-weight: 800; line-height: 1.3; }
+p { font-size: 32px; line-height: 1.6; }
+
+.dark h1, .dark h2, .dark h3 { color: #fbf8ef; }
+
+.eyebrow {
+  font-family: 'Tajawal', Tahoma, sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--gold-700);
+}
+
+.dark .eyebrow { color: var(--gold-300); }
+
+.head { display: flex; flex-direction: column; gap: 12px; }
+
+.lead { font-size: 32px; color: var(--muted); }
+.dark .lead { color: var(--green-200); }
+
+.gold { color: var(--gold-500); }
+.dark .gold { color: var(--gold-300); }
+
+/* cards */
+.cards { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
+.cards.two { grid-template-columns: 1fr 1fr; }
+.cards.four { grid-template-columns: 1fr 1fr 1fr 1fr; gap: 24px; }
+
+.card {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 24px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card.accent { border-top: 8px solid var(--gold-500); }
+.card.green { border-top: 8px solid var(--green-600); }
+
+.card .txt { font-size: 28px; color: var(--muted); line-height: 1.6; }
+.card .tag {
+  font-family: 'Tajawal', Tahoma, sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--gold-700);
+}
+
+.card .ico { width: 56px; height: 56px; color: var(--green-600); }
+
+.dark .card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(209, 181, 116, 0.3);
+}
+.dark .card h3 { color: #fbf8ef; }
+.dark .card .txt { color: var(--green-200); }
+.dark .card .tag { color: var(--gold-300); }
+.dark .card .ico { color: var(--gold-300); }
+
+/* steps row */
+.steps { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 1fr; gap: 20px; }
+.step {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 20px;
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.step .num {
+  font-family: 'Tajawal', Tahoma, sans-serif;
+  font-size: 56px;
+  font-weight: 900;
+  color: var(--gold-500);
+  line-height: 1.1;
+}
+.step h3 { font-size: 34px; }
+.step .txt { font-size: 26px; color: var(--muted); line-height: 1.55; }
+.step.hl { background: var(--green-900); border-color: var(--green-900); }
+.step.hl h3 { color: #fbf8ef; }
+.step.hl .txt { color: var(--green-200); }
+.step.hl .num { color: var(--gold-300); }
+
+/* lists */
+.bul { font-size: 30px; line-height: 1.7; color: var(--ink); padding-right: 40px; }
+.dark .bul { color: var(--green-50); }
+
+/* tables */
+table {
+  font-family: 'IBM Plex Sans Arabic', Tahoma, sans-serif;
+  font-size: 26px;
+  color: var(--ink);
+  width: 100%;
+}
+thead, tr.th { background: var(--green-900); }
+tr.th th { color: #fbf8ef; font-weight: 700; }
+tr.band { background: var(--green-50); }
+
+/* path pill */
+.path {
+  font-family: 'IBM Plex Sans Arabic', Tahoma, sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--green-700);
+  background: var(--green-50);
+  border-radius: 10px;
+  padding: 4px 16px;
+  direction: ltr;
+  align-self: flex-start;
+}
+
+.note {
+  background: var(--gold-50);
+  border-right: 8px solid var(--gold-500);
+  border-radius: 16px;
+  padding: 24px 32px;
+  font-size: 28px;
+  color: var(--ink);
+}
+
+.warn {
+  background: #f8eded;
+  border-right: 8px solid var(--red-500);
+  border-radius: 16px;
+  padding: 24px 32px;
+  font-size: 28px;
+  color: var(--ink);
+}
+
+/* cover */
+section.cover {
+  background: linear-gradient(160deg, #123f35 0%, #0a2924 100%);
+  justify-content: center;
+  gap: 32px;
+}
+.cover .rule { width: 160px; height: 8px; background: var(--gold-500); border-radius: 4px; }
+.cover h1 { color: #fbf8ef; }
+.cover .sub { font-size: 40px; color: var(--green-200); }
+.cover .meta { font-size: 28px; color: var(--gold-300); font-family: 'Tajawal', Tahoma, sans-serif; font-weight: 700; }
+
+/* big statement */
+.big { font-family: 'Tajawal', Tahoma, sans-serif; font-size: 72px; font-weight: 900; line-height: 1.3; color: #fbf8ef; }
+
+/* motion */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+.rise { animation: rise 600ms cubic-bezier(0.22, 0.61, 0.36, 1) both; animation-delay: calc(var(--i, 0) * 120ms); }
+
+* { box-sizing: border-box; margin: 0; }
+html, body { background: #1a1d1b; }
+section { width: 1920px; height: 1080px; position: relative; overflow: hidden; flex-shrink: 0; }
+.card p, .step p { margin: 0; }
+ul.bul { margin: 0; }
+table { border-collapse: collapse; }
+table td, table th { padding: 0.45em 0.7em; text-align: right; border-bottom: 1px solid var(--line); }
+.path { display: inline-block; }
+@media screen {
+  body { overflow: hidden; height: 100vh; }
+  #stage { position: fixed; inset: 0; display: grid; place-items: center; }
+  #stage section { display: none; transform-origin: center; position: absolute; }
+  #stage section.on { display: flex; }
+  #hud { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; align-items: center;
+         font: 600 14px Tahoma, sans-serif; color: #dce9e4; background: rgba(0,0,0,.45); padding: 6px 10px; border-radius: 999px; direction: ltr; }
+  #hud button { background: none; border: 0; color: inherit; font-size: 18px; cursor: pointer; padding: 2px 10px; }
+}
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  html, body { background: none; }
+  #hud { display: none; }
+  section { display: flex !important; page-break-after: always; break-after: page; }
+  .rise { animation: none !important; }
+}
+</style>
+</head>
+<body>
+<div id="stage">
+<section id="cover" class="cover" data-transition="fade">
+<div class="rule rise" style="--i:0"></div>
+<p class="meta rise" style="--i:1">محافظة كفر الشيخ · المنظومة الإدارية الموحدة</p>
+<h1 class="rise" style="--i:2">دليل استخدام ديواني</h1>
+<p class="sub rise" style="--i:3">الدخول، البوابة، الأنظمة الثلاثة، الحسابات والصلاحيات</p>
+
+</section>
+<section id="about">
+<div class="head">
+<p class="eyebrow">ما هو ديواني؟</p>
+<h2>بوابة واحدة تجمع ثلاثة أنظمة إدارية</h2>
+<p class="lead">حساب واحد، تسجيل دخول واحد، وصلاحيات تُدار مركزياً لكل نظام على حدة.</p>
+</div>
+<div class="cards">
+<div class="card accent rise" style="--i:0">
+<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.75"/><path d="M4.5 5.5v13c0 1.5 3.4 2.75 7.5 2.75s7.5-1.25 7.5-2.75v-13"/><path d="M4.5 12c0 1.5 3.4 2.75 7.5 2.75s7.5-1.25 7.5-2.75"/></svg>
+<h3>الأرشيف الإلكتروني</h3>
+<p class="txt">حفظ المستندات وفهرستها وتتبّع دورة عمل المستند بين الإدارات.</p>
+<p class="path">/archive</p>
+</div>
+<div class="card accent rise" style="--i:1">
+<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.25"/><path d="M12 7.5v4.5l3 1.75"/></svg>
+<h3>إدارة الاجتماعات</h3>
+<p class="txt">جدولة الاجتماعات، القاعات، الفئات، وأجندة المواعيد الشخصية.</p>
+<p class="path">/meetings</p>
+</div>
+<div class="card accent rise" style="--i:2">
+<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.25"/><path d="m8.25 12 2.5 2.5 5-5"/></svg>
+<h3>التكليفات والمتابعة</h3>
+<p class="txt">توزيع المهام على الجهات، متابعة التنفيذ، والتوقيعات والإشعارات.</p>
+<p class="path">/followup</p>
+</div>
+</div>
+
+</section>
+<section id="journey" class="alt">
+<div class="head">
+<p class="eyebrow">رحلة المستخدم</p>
+<h2>من طلب الحساب إلى العمل داخل النظام</h2>
+</div>
+<div class="steps">
+<div class="step rise" style="--i:0">
+<p class="num">١</p>
+<h3>طلب حساب</h3>
+<p class="txt">يملأ الموظف نموذج «طلب حساب جديد» ببياناته الوظيفية.</p>
+</div>
+<div class="step rise" style="--i:1">
+<p class="num">٢</p>
+<h3>انتظار المراجعة</h3>
+<p class="txt">الحساب يُنشأ غير مفعّل وبلا أي صلاحية، ويظهر للموظف صفحة الانتظار.</p>
+</div>
+<div class="step rise" style="--i:2">
+<p class="num">٣</p>
+<h3>التفعيل</h3>
+<p class="txt">مدير البوابة يفعّل الحساب ويحدد دوراً في كل نظام مسموح به.</p>
+</div>
+<div class="step rise" style="--i:3">
+<p class="num">٤</p>
+<h3>تسجيل الدخول</h3>
+<p class="txt">بالبريد الإلكتروني أو اسم المستخدم وكلمة المرور.</p>
+</div>
+<div class="step hl rise" style="--i:4">
+<p class="num">٥</p>
+<h3>البوابة</h3>
+<p class="txt">تظهر فقط بطاقات الأنظمة المصرّح بها للحساب.</p>
+</div>
+</div>
+<p class="note">إنشاء الحساب وحده لا يمنح أي صلاحية؛ كل نظام يُفتح يدوياً من الإدارة.</p>
+
+</section>
+<section id="login">
+<div class="head">
+<p class="eyebrow">الدخول</p>
+<h2>تسجيل الدخول واستعادة كلمة المرور</h2>
+</div>
+<div class="cards">
+<div class="card green rise" style="--i:0">
+<p class="tag">تسجيل الدخول</p>
+<h3>معرّف واحد مرن</h3>
+<p class="txt">يمكن الدخول باسم المستخدم مثل super.admin أو بالبريد الإلكتروني الكامل. خيار «تذكّرني» يُبقي الجلسة مفتوحة.</p>
+<p class="path">/login</p>
+</div>
+<div class="card green rise" style="--i:1">
+<p class="tag">نسيت كلمة المرور</p>
+<h3>رابط استعادة بالبريد</h3>
+<p class="txt">يُرسل رابط لإعادة تعيين كلمة المرور إلى البريد المسجّل ثم تُختار كلمة جديدة.</p>
+<p class="path">/forgot-password</p>
+</div>
+<div class="card green rise" style="--i:2">
+<p class="tag">الحماية</p>
+<h3>حدود المحاولات</h3>
+<p class="txt">٨ محاولات دخول و٦ طلبات تسجيل في الدقيقة، ثم يُوقف الطلب مؤقتاً. ويُسجَّل وقت آخر دخول لكل حساب.</p>
+</div>
+</div>
+<p class="warn">الحساب غير المفعّل يُرفض دخوله برسالة «الحساب لم يُفعّل بعد» حتى تراجعه الإدارة.</p>
+
+</section>
+<section id="portal" class="alt">
+<div class="head">
+<p class="eyebrow">بعد الدخول</p>
+<h2>البوابة: نقطة الانطلاق لكل الأنظمة</h2>
+<p class="lead">صفحة <b>/portal</b> تعرض بطاقة لكل نظام يملك الحساب صلاحية الوصول إليه فقط.</p>
+</div>
+<div class="cards">
+<div class="card rise" style="--i:0">
+<h3>بطاقات الأنظمة</h3>
+<p class="txt">النظام غير المصرّح به لا يظهر، ومحاولة فتح رابطه مباشرة تُرجع «غير مصرّح».</p>
+</div>
+<div class="card rise" style="--i:1">
+<h3>بياناتي</h3>
+<p class="txt">صفحة الملف الشخصي لتعديل البيانات وكلمة المرور.</p>
+<p class="path">/portal/profile</p>
+</div>
+<div class="card rise" style="--i:2">
+<h3>العودة للبوابة</h3>
+<p class="txt">كل نظام فيه رابط ثابت للعودة إلى البوابة من الرأس والقائمة الجانبية.</p>
+</div>
+</div>
+
+</section>
+<section id="model" class="dark" data-transition="fade">
+<div class="head">
+<p class="eyebrow">نموذج الصلاحيات</p>
+<h2>كل نظام يقرأ دوره الخاص بالحساب</h2>
+<p class="lead">مستوى المستخدم في نظام لا ينتقل أبداً إلى نظام آخر.</p>
+</div>
+<div class="cards">
+<div class="card rise" style="--i:0">
+<p class="tag">المستوى الأعلى</p>
+<h3>مدير عام / مدير البوابة</h3>
+<p class="txt">super_admin يتجاوز كل الفحوص، و portal_admin مدير في الأنظمة الثلاثة مع إدارة المستخدمين والأدوار.</p>
+</div>
+<div class="card rise" style="--i:1">
+<p class="tag">داخل كل نظام</p>
+<h3>ثلاثة مستويات</h3>
+<p class="txt">مدير النظام، مدير/مشرف، موظف. الأدوار باسم النظام: archive_* و meetings_* و followup_*.</p>
+</div>
+<div class="card rise" style="--i:2">
+<p class="tag">بوابة الدخول</p>
+<h3>صلاحية الوصول للنظام</h3>
+<p class="txt">system.archive.access و system.meetings.access و system.followup.access تحدد ظهور النظام في البوابة.</p>
+</div>
+</div>
+
+</section>
+<section id="matrix">
+<div class="head">
+<p class="eyebrow">مصفوفة الوصول</p>
+<h2>من يفتح ماذا؟</h2>
+</div>
+<table>
+<tr class="th"><th style="width:34%">الحساب / الدور</th><th style="width:16%">البوابة</th><th style="width:18%">الأرشيف</th><th style="width:16%">الاجتماعات</th><th style="width:16%">المتابعة</th></tr>
+<tr><td>super.admin · admin · portal.admin</td><td>متاح</td><td>متاح كاملاً</td><td>متاح</td><td>متاح</td></tr>
+<tr class="band"><td>archive.admin</td><td>متاح</td><td>لوحة الإدارة + مساحة العمل</td><td>ممنوع</td><td>ممنوع</td></tr>
+<tr><td>archive.manager · archive.staff</td><td>متاح</td><td>مساحة العمل فقط</td><td>ممنوع</td><td>ممنوع</td></tr>
+<tr class="band"><td>meetings.admin / manager / staff</td><td>متاح</td><td>ممنوع</td><td>متاح</td><td>ممنوع</td></tr>
+<tr><td>followup.manager / supervisor / staff</td><td>متاح</td><td>ممنوع</td><td>ممنوع</td><td>متاح</td></tr>
+<tr class="band"><td>pending.user (غير مفعّل)</td><td>الدخول مرفوض</td><td>—</td><td>—</td><td>—</td></tr>
+</table>
+<p class="lead" style="font-size:26px">«ممنوع» = يظهر خطأ 403 «غير مصرّح» عند فتح الرابط مباشرة. الزائر غير المسجّل يُحوَّل إلى صفحة الدخول.</p>
+
+</section>
+<section id="archive">
+<div class="head">
+<p class="eyebrow">النظام الأول</p>
+<h2>الأرشيف الإلكتروني</h2>
+<p class="lead">لوحتان: لوحة إدارة عامة على <b>/archive</b>، ومساحة عمل للإدارات على <b>/archive/workspace</b>.</p>
+</div>
+<div class="cards">
+<div class="card accent rise" style="--i:0">
+<p class="tag">archive_admin · مدير الأرشيف</p>
+<h3>لوحة الإدارة</h3>
+<ul class="bul" style="font-size:26px">
+<li>الأرشيف العام الموحد</li>
+<li>الهيكل الإداري والتصنيفات</li>
+<li>إدارة الموظفين وتفعيلهم</li>
+<li>التقارير وسجل الحركات</li>
+</ul>
+</div>
+<div class="card accent rise" style="--i:1">
+<p class="tag">archive_manager · مدير إدارة</p>
+<h3>أرشيف إدارته وفريقه</h3>
+<ul class="bul" style="font-size:26px">
+<li>مستندات الإدارة كاملة</li>
+<li>موظفو الإدارة</li>
+<li>متابعة نشاط الفريق</li>
+</ul>
+</div>
+<div class="card accent rise" style="--i:2">
+<p class="tag">archive_staff · موظف</p>
+<h3>مستنداته فقط</h3>
+<ul class="bul" style="font-size:26px">
+<li>إضافة المستندات وفهرستها</li>
+<li>يرى ما أضافه هو فقط</li>
+<li>بلا لوحة إدارة أو فريق</li>
+</ul>
+</div>
+</div>
+
+</section>
+<section id="meetings" class="alt">
+<div class="head">
+<p class="eyebrow">النظام الثاني</p>
+<h2>إدارة الاجتماعات</h2>
+<p class="lead">الاجتماعات، القاعات، فئات المستخدمين، وأجندة المواعيد على <b>/meetings</b>.</p>
+</div>
+<div class="cards">
+<div class="card green rise" style="--i:0">
+<p class="tag">meetings_admin · مدير النظام</p>
+<h3>تحكم كامل</h3>
+<ul class="bul" style="font-size:26px">
+<li>كل عمليات الاجتماعات</li>
+<li>القاعات والفئات</li>
+<li>المستخدمون والأدوار</li>
+</ul>
+</div>
+<div class="card green rise" style="--i:1">
+<p class="tag">meetings_manager · مدير</p>
+<h3>إدارة الاجتماعات</h3>
+<ul class="bul" style="font-size:26px">
+<li>عرض وإنشاء وتعديل الاجتماعات</li>
+<li>عرض القاعات والفئات والمستخدمين</li>
+</ul>
+</div>
+<div class="card green rise" style="--i:2">
+<p class="tag">meetings_staff · موظف</p>
+<h3>اجتماعاته وأجندته</h3>
+<ul class="bul" style="font-size:26px">
+<li>عرض وإنشاء وتعديل الاجتماعات</li>
+<li>عرض القاعات</li>
+<li>بلا شاشات المستخدمين والأدوار</li>
+</ul>
+</div>
+</div>
+
+</section>
+<section id="followup">
+<div class="head">
+<p class="eyebrow">النظام الثالث</p>
+<h2>التكليفات والمتابعة</h2>
+<p class="lead">توزيع المهام على الجهات ومتابعة تنفيذها على <b>/followup</b>.</p>
+</div>
+<div class="cards">
+<div class="card accent rise" style="--i:0">
+<p class="tag">followup_manager · مدير التكليفات</p>
+<h3>كل الصلاحيات</h3>
+<ul class="bul" style="font-size:26px">
+<li>عرض وإنشاء وتعديل وحذف المهام</li>
+<li>مصادر التكليف والجهات</li>
+<li>مسؤولو التوقيع</li>
+</ul>
+</div>
+<div class="card accent rise" style="--i:1">
+<p class="tag">followup_supervisor · مشرف</p>
+<h3>مهام جهته</h3>
+<ul class="bul" style="font-size:26px">
+<li>عرض وإنشاء وتعديل المهام</li>
+<li>بلا إعدادات النظام</li>
+<li>بلا حذف</li>
+</ul>
+</div>
+<div class="card accent rise" style="--i:2">
+<p class="tag">followup_staff · موظف</p>
+<h3>متابعة مهامه</h3>
+<ul class="bul" style="font-size:26px">
+<li>عرض وإنشاء وتعديل المهام</li>
+<li>الإشعارات وتحديث الحالة</li>
+<li>بلا حذف</li>
+</ul>
+</div>
+</div>
+
+</section>
+<section id="accounts" class="alt">
+<div class="head">
+<p class="eyebrow">حساباتك</p>
+<h2>الحسابات الجاهزة في المنظومة</h2>
+</div>
+<table style="font-size:25px">
+<tr class="th"><th style="width:22%">المجموعة</th><th style="width:44%">اسم المستخدم</th><th style="width:34%">الدور</th></tr>
+<tr><td>الإدارة العليا</td><td>super.admin · admin</td><td>super_admin</td></tr>
+<tr class="band"><td>إدارة البوابة</td><td>portal.admin</td><td>portal_admin</td></tr>
+<tr><td>الأرشيف</td><td>archive.admin · archive.manager · archive.staff</td><td>archive_admin / manager / staff</td></tr>
+<tr class="band"><td>الاجتماعات</td><td>meetings.admin · meetings.manager · meetings.staff</td><td>meetings_admin / manager / staff</td></tr>
+<tr><td>المتابعة</td><td>followup.manager · followup.supervisor · followup.staff</td><td>followup_manager / supervisor / staff</td></tr>
+<tr class="band"><td>متعدد الأنظمة</td><td>multi.two · multi.three</td><td>دور في أكثر من نظام</td></tr>
+<tr><td>غير مفعّل</td><td>pending.user</td><td>pending_user</td></tr>
+</table>
+<p class="note">البريد = اسم المستخدم@kfs.gov.eg. كلمات المرور موجودة في ملف TEST_ACCOUNTS.md، وهي للاختبار فقط ويجب تغييرها قبل التشغيل الفعلي.</p>
+
+</section>
+<section id="admin">
+<div class="head">
+<p class="eyebrow">إدارة المستخدمين</p>
+<h2>كيف تفعّل حساباً وتمنحه الأنظمة؟</h2>
+</div>
+<div class="steps" style="grid-template-columns:1fr 1fr 1fr 1fr">
+<div class="step rise" style="--i:0">
+<p class="num">١</p>
+<h3>افتح شاشة المستخدمين</h3>
+<p class="txt">بحساب مدير البوابة من صفحة صلاحيات المستخدمين.</p>
+<p class="path">/followup/admin/users</p>
+</div>
+<div class="step rise" style="--i:1">
+<p class="num">٢</p>
+<h3>اختر الحساب</h3>
+<p class="txt">الطلبات الجديدة تظهر بحالة «غير مفعّل».</p>
+</div>
+<div class="step rise" style="--i:2">
+<p class="num">٣</p>
+<h3>دور لكل نظام</h3>
+<p class="txt">اختر دوراً واحداً في كل نظام يحتاجه الموظف، واترك الباقي فارغاً.</p>
+</div>
+<div class="step hl rise" style="--i:3">
+<p class="num">٤</p>
+<h3>فعّل واحفظ</h3>
+<p class="txt">يستطيع الموظف الدخول فوراً وتظهر له الأنظمة المختارة.</p>
+</div>
+</div>
+<p class="note">بديل: مدير الأرشيف يفعّل الحساب من شاشة إدارة الموظفين على /archive/users، ومدير الاجتماعات يدير الأدوار من /meetings/shield/roles.</p>
+
+</section>
+<section id="multi" class="dark">
+<div class="head">
+<p class="eyebrow">مثال عملي</p>
+<h2>حساب واحد، مستوى مختلف في كل نظام</h2>
+<p class="lead">الحساب multi.three يملك ثلاثة أدوار مستقلة:</p>
+</div>
+<div class="cards">
+<div class="card rise" style="--i:0">
+<p class="tag">الأرشيف</p>
+<h3>موظف</h3>
+<p class="txt">مساحة العمل ومستنداته فقط.</p>
+</div>
+<div class="card rise" style="--i:1">
+<p class="tag">الاجتماعات</p>
+<h3>مدير النظام</h3>
+<p class="txt">المستخدمون والأدوار والفئات والقاعات.</p>
+</div>
+<div class="card rise" style="--i:2">
+<p class="tag">المتابعة</p>
+<h3>مشرف</h3>
+<p class="txt">مهام جهته، بلا إعدادات.</p>
+</div>
+</div>
+<p class="lead">بينما multi.two: مدير إدارة في الأرشيف + موظف في الاجتماعات، ولا يصل إلى المتابعة.</p>
+
+</section>
+<section id="closing" class="cover">
+<div class="rule rise" style="--i:0"></div>
+<p class="big rise" style="--i:1">دخول واحد.<br>صلاحيات دقيقة.<br>ثلاثة أنظمة في مكان واحد.</p>
+<ul class="bul rise" style="--i:2;color:#b9d4cc;font-size:28px">
+<li>غيّر كلمات مرور حسابات الاختبار قبل التشغيل الفعلي</li>
+<li>راجع طلبات الحسابات الجديدة بانتظام</li>
+<li>امنح أقل مستوى يكفي لكل موظف</li>
+</ul>
+<p class="meta rise" style="--i:3">ديواني · محافظة كفر الشيخ</p>
+
+</section>
+</div>
+<div id="hud"><button id="prev" aria-label="السابق">&#8592;</button><span id="num"></span><button id="next" aria-label="التالي">&#8594;</button></div>
+<script>
+(function () {
+  var s = [].slice.call(document.querySelectorAll('#stage section')), i = 0;
+  function fit() { var k = Math.min(innerWidth / 1920, innerHeight / 1080); s.forEach(function (x) { x.style.transform = 'scale(' + k + ')'; }); }
+  function show(n) { i = Math.max(0, Math.min(s.length - 1, n)); s.forEach(function (x, j) { x.classList.toggle('on', j === i); });
+    document.getElementById('num').textContent = (i + 1) + ' / ' + s.length; history.replaceState(null, '', '#' + (i + 1)); }
+  addEventListener('resize', fit);
+  addEventListener('keydown', function (e) {
+    if (['ArrowLeft', 'PageDown', ' ', 'Enter'].indexOf(e.key) > -1) show(i + 1);
+    if (['ArrowRight', 'PageUp', 'Backspace'].indexOf(e.key) > -1) show(i - 1);
+    if (e.key === 'Home') show(0); if (e.key === 'End') show(s.length - 1);
+    if (e.key === 'f') document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+  });
+  document.getElementById('next').onclick = function () { show(i + 1); };
+  document.getElementById('prev').onclick = function () { show(i - 1); };
+  document.getElementById('stage').onclick = function () { show(i + 1); };
+  fit(); show((parseInt(location.hash.slice(1), 10) || 1) - 1);
+})();
+</script>
+</body>
+</html>

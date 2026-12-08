@@ -1,0 +1,312 @@
+/* ==========================================================================
+   KFS Follow-up — design-system overrides
+   --------------------------------------------------------------------------
+   The Follow-up (التكليفات) module ships a pre-compiled Tailwind theme built
+   around a navy `primary` and an orange `accent`, plus a dark theme toggle.
+   This file re-points those compiled utilities to the unified "KFS Royal
+   Egyptian" palette (Egyptian green + gold) and forces the light theme so the
+   module looks identical to Archive and Meetings.
+
+   It is loaded AFTER the compiled module CSS so it wins the cascade.
+   ========================================================================== */
+
+:root,
+html[data-theme='light'] {
+    /* Egyptian green as primary */
+    --kfs-primary: #123f35;      /* rgb(18 63 53)  — deep green for solid surfaces */
+    --kfs-primary-ink: #185447;  /* green for text/links */
+    --kfs-accent: #b8954f;       /* rgb(184 149 79) — gold */
+    --kfs-paper: #faf8f2;
+    --kfs-paper-2: #f4f0e6;
+    --kfs-line: #e9e2d2;
+}
+
+/* --------------------------------------------------------------------------
+   Re-map the compiled Tailwind utilities to the KFS palette.
+   -------------------------------------------------------------------------- */
+
+/* Primary — surfaces (sidebar, buttons, chips) */
+.bg-primary {
+    background-color: rgb(18 63 53 / var(--tw-bg-opacity, 1));
+}
+
+/* Primary — text / links */
+.text-primary {
+    color: rgb(24 86 64 / var(--tw-text-opacity, 1));
+}
+
+.border-primary {
+    border-color: rgb(18 63 53 / var(--tw-border-opacity, 1));
+}
+
+.from-primary {
+    --tw-gradient-from: #123f35 var(--tw-gradient-from-position);
+    --tw-gradient-to: rgb(18 63 53 / 0) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+
+.to-primary {
+    --tw-gradient-to: #123f35 var(--tw-gradient-to-position);
+}
+
+/* Accent — gold */
+.bg-accent {
+    background-color: rgb(184 149 79 / var(--tw-bg-opacity, 1));
+}
+
+.text-accent {
+    color: rgb(168 130 30 / var(--tw-text-opacity, 1));
+}
+
+.border-accent {
+    border-color: rgb(184 149 79 / var(--tw-border-opacity, 1));
+}
+
+.ring-accent {
+    --tw-ring-color: rgb(184 149 79 / var(--tw-ring-opacity, 1));
+}
+
+/* Alpha / translucent variants (chips, halos, hover states) */
+.bg-primary\/10 { background-color: #1445361a; }
+.bg-primary\/5  { background-color: #1445360d; }
+.border-primary\/10 { border-color: #1445361a; }
+.bg-accent\/10  { background-color: #c9a2271a; }
+.border-accent\/20 { border-color: #c9a22733; }
+.ring-accent\/20 { --tw-ring-color: #c9a22733; }
+
+/* --------------------------------------------------------------------------
+   Force the light theme and neutralise the dark-theme body styling.
+   The module writes data-theme from localStorage; we pin it to light and
+   keep the paper (off-white) background instead of the dark slate.
+   -------------------------------------------------------------------------- */
+
+html[data-theme='dark'] {
+    color-scheme: light;
+}
+
+html[data-theme='dark'] body,
+body {
+    background-color: var(--kfs-paper);
+    color: #202522;
+}
+
+/* The dark theme repaints cards/panels with translucent slate — bring back
+   the warm off-white surfaces so nothing renders as near-black. */
+html[data-theme='dark'] .bg-white,
+html[data-theme='dark'] [class*='bg-slate-50'],
+html[data-theme='dark'] [class*='bg-slate-100'],
+html[data-theme='dark'] .bg-bg-soft {
+    background-color: var(--kfs-paper) !important;
+    color: #202522;
+}
+
+html[data-theme='dark'] .text-slate-200,
+html[data-theme='dark'] .text-slate-300,
+html[data-theme='dark'] .text-slate-400 {
+    color: #626963 !important;
+}
+
+html[data-theme='dark'] .text-slate-700,
+html[data-theme='dark'] .text-slate-800,
+html[data-theme='dark'] .text-slate-900 {
+    color: #202522 !important;
+}
+
+html[data-theme='dark'] .border-slate-100,
+html[data-theme='dark'] .border-slate-200 {
+    border-color: var(--kfs-line) !important;
+}
+
+/* Hide the theme toggle — the portal is light-only by design. */
+.theme-toggle,
+#dashboard-theme-toggle {
+    display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   Diwani identity: remap legacy blue / indigo / purple utilities used in the
+   Follow-up views to the unified green (info / primary) and gold (accent).
+   -------------------------------------------------------------------------- */
+.bg-blue-50, .bg-indigo-50, .hover\:bg-blue-50:hover, .hover\:bg-indigo-50:hover { background-color: #eef4f1 !important; }
+.bg-blue-100, .bg-indigo-100, .hover\:bg-blue-100:hover { background-color: #dce9e4 !important; }
+.bg-blue-500, .bg-blue-600, .bg-indigo-600 { background-color: #216455 !important; }
+.bg-blue-700, .bg-indigo-700, .hover\:bg-blue-700:hover, .hover\:bg-indigo-700:hover { background-color: #185447 !important; }
+.text-blue-600, .text-indigo-600 { color: #216455 !important; }
+.text-blue-700, .text-indigo-700 { color: #185447 !important; }
+.border-blue-100, .border-indigo-100 { border-color: #dce9e4 !important; }
+.border-blue-300, .border-indigo-200 { border-color: #b9d4cc !important; }
+.border-blue-500, .border-indigo-500, .focus\:border-indigo-500:focus, .focus\:border-blue-500:focus { border-color: #2e7a68 !important; }
+.ring-blue-500, .ring-indigo-500, .focus\:ring-indigo-500:focus, .focus\:ring-blue-500:focus { --tw-ring-color: rgba(46, 122, 104, .45) !important; }
+
+.bg-purple-50 { background-color: #f8f3e7 !important; }
+.bg-purple-100, .hover\:bg-purple-100:hover { background-color: #efe4cb !important; }
+.text-purple-600 { color: #8a6e36 !important; }
+
+/* Legacy navy in the profile header gradient. */
+.via-\[\#003366\] { --tw-gradient-stops: var(--tw-gradient-from), #123f35 var(--tw-gradient-via-position, 50%), var(--tw-gradient-to) !important; }
+
+/* ==========================================================================
+   Sidebar — KFS Royal
+   ========================================================================== */
+.kfs-sb {
+    background:
+        radial-gradient(120% 60% at 100% 0%, rgba(184, 149, 79, 0.14) 0%, transparent 60%),
+        linear-gradient(180deg, #123f35 0%, #0e332b 55%, #0a2924 100%);
+    color: #fefdfc;
+    box-shadow: -10px 0 30px rgba(10, 41, 36, 0.25);
+    border-left: 1px solid rgba(209, 181, 116, 0.18);
+}
+.kfs-sb__inner { display: flex; flex-direction: column; min-height: 100%; padding: 20px 16px; gap: 18px; }
+.kfs-sb__brand { display: flex; align-items: center; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+.kfs-sb__logo {
+    width: 50px; height: 50px; flex: 0 0 50px; object-fit: contain; padding: 3px;
+    background: #fff; border-radius: 14px;
+    box-shadow: 0 0 0 2px rgba(209, 181, 116, 0.5), 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+.kfs-sb__brand-text { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.35; }
+.kfs-sb__title { font-size: 17px; font-weight: 900; color: #fff; white-space: nowrap; }
+.kfs-sb__sub { font-size: 11px; font-weight: 700; color: #d1b574; }
+.kfs-sb__close { width: 36px; height: 36px; border-radius: 10px; background: rgba(255, 255, 255, 0.08); color: #fff; }
+
+.kfs-sb__user {
+    display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 14px;
+    background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.kfs-sb__avatar {
+    display: grid; place-items: center; width: 38px; height: 38px; flex: 0 0 38px; border-radius: 11px;
+    background: linear-gradient(135deg, #b8954f, #9c7c3f); color: #2a2208; font-weight: 900; font-size: 16px;
+}
+.kfs-sb__user-meta { min-width: 0; display: flex; flex-direction: column; line-height: 1.35; }
+.kfs-sb__user-name, .kfs-sb__user-role { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kfs-sb__user-name { font-size: 13.5px; font-weight: 800; color: #fff; }
+.kfs-sb__user-role { font-size: 11.5px; color: rgba(243, 239, 226, 0.65); }
+
+.kfs-sb__nav { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+.kfs-sb__section { margin: 14px 10px 6px; font-size: 11px; font-weight: 800; color: rgba(209, 181, 116, 0.85); }
+.kfs-sb__link {
+    position: relative; display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 12px;
+    font-size: 14.5px; font-weight: 600; color: rgba(243, 239, 226, 0.82);
+    transition: background 0.18s ease, color 0.18s ease;
+}
+.kfs-sb__icon {
+    display: grid; place-items: center; width: 34px; height: 34px; flex: 0 0 34px; border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06); color: #d1b574; font-size: 14px;
+    transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+.kfs-sb__link:hover { background: rgba(255, 255, 255, 0.07); color: #fff; }
+.kfs-sb__link:hover .kfs-sb__icon { transform: scale(1.06); }
+.kfs-sb__link.is-active { background: rgba(255, 255, 255, 0.12); color: #fff; font-weight: 800; }
+.kfs-sb__link.is-active::before {
+    content: ""; position: absolute; right: -16px; top: 8px; bottom: 8px; width: 4px;
+    border-radius: 4px 0 0 4px; background: #d1b574;
+}
+.kfs-sb__link.is-active .kfs-sb__icon { background: linear-gradient(135deg, #c6a563, #9c7c3f); color: #2a2208; }
+
+.kfs-sb__footer { display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.kfs-sb__portal, .kfs-sb__logout {
+    display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; border-radius: 12px;
+    font-size: 14px; font-weight: 800; transition: background 0.18s ease, transform 0.18s ease;
+}
+.kfs-sb__portal { background: linear-gradient(135deg, #c6a563, #9c7c3f); color: #2a2208; }
+.kfs-sb__portal:hover { color: #2a2208; transform: translateY(-1px); }
+.kfs-sb__portal-arrow { margin-inline-start: auto; transition: transform 0.2s ease; }
+.kfs-sb__portal:hover .kfs-sb__portal-arrow { transform: translateX(-3px); }
+.kfs-sb__logout { color: #f3b4ab; }
+.kfs-sb__logout:hover { background: rgba(178, 58, 46, 0.18); color: #fff; }
+
+/* ==========================================================================
+   Dashboard — مؤشرات التنفيذ
+   ========================================================================== */
+.kfs-kpi-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+.kfs-kpi-head h3 { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 900; color: #123f35; }
+.kfs-kpi-head__icon {
+    display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px;
+    background: #f8f3e7; color: #9c7c3f; font-size: 16px;
+}
+.kfs-kpi-head__total { font-size: 13px; font-weight: 700; color: #626963; }
+.kfs-kpi-head__total b { color: #123f35; font-size: 15px; }
+
+.kfs-kpi-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 1279px) { .kfs-kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .kfs-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.kfs-kpi {
+    --kpi: #185447; --kpi-soft: #eef4f1;
+    position: relative; display: flex; flex-direction: column; gap: 12px; padding: 16px;
+    border-radius: 18px; background: #fefdfc; border: 1px solid #e9e2d2;
+    box-shadow: 0 1px 2px rgba(18, 63, 53, 0.05); overflow: hidden;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.kfs-kpi::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--kpi); }
+.kfs-kpi:hover { transform: translateY(-2px); border-color: var(--kpi); box-shadow: 0 12px 26px rgba(18, 63, 53, 0.08); }
+.kfs-kpi__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.kfs-kpi__icon {
+    display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
+    background: var(--kpi-soft); color: var(--kpi); font-size: 17px;
+}
+.kfs-kpi__pct { font-size: 12px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: var(--kpi-soft); color: var(--kpi); }
+.kfs-kpi__value { font-size: 30px; font-weight: 900; line-height: 1; color: #202522; font-variant-numeric: tabular-nums; }
+.kfs-kpi__label { margin-top: 6px; font-size: 13px; font-weight: 700; color: #626963; }
+.kfs-kpi__bar { height: 6px; border-radius: 999px; background: #f4f0e6; overflow: hidden; }
+.kfs-kpi__bar span { display: block; height: 100%; border-radius: inherit; background: var(--kpi); }
+
+.kfs-kpi--total { background: linear-gradient(160deg, #123f35, #0a2924); border-color: transparent; }
+.kfs-kpi--total::before { background: linear-gradient(90deg, #b8954f, #9c7c3f); }
+.kfs-kpi--total .kfs-kpi__icon { background: rgba(209, 181, 116, 0.16); color: #d1b574; }
+.kfs-kpi--total .kfs-kpi__value { color: #fff; }
+.kfs-kpi--total .kfs-kpi__label { color: rgba(243, 239, 226, 0.75); }
+.kfs-kpi--total .kfs-kpi__bar { background: rgba(255, 255, 255, 0.1); }
+.kfs-kpi--total .kfs-kpi__bar span { background: #d1b574; }
+.kfs-kpi--done     { --kpi: #216455; --kpi-soft: #dce9e4; }
+.kfs-kpi--progress { --kpi: #9c7c3f; --kpi-soft: #f8f3e7; }
+.kfs-kpi--overdue  { --kpi: #c2410c; --kpi-soft: #fff1e7; }
+.kfs-kpi--pending  { --kpi: #862525; --kpi-soft: #f8eded; }
+.kfs-kpi--halted   { --kpi: #626963; --kpi-soft: #eef0ee; }
+
+/* ==========================================================================
+   هوية «رابط» — خطوط، زوايا حادة، خطوط ذهبية رفيعة
+   ========================================================================== */
+body { font-family: "IBM Plex Sans Arabic", "Tajawal", sans-serif !important; background-color: #faf8f2; }
+h1, h2, h3, h4, h5, h6, button, label, th { font-family: "Tajawal", "IBM Plex Sans Arabic", sans-serif; }
+.kfs-kpi__value { font-family: "Playfair Display", Georgia, serif; font-variant-numeric: lining-nums; }
+
+.kfs-sb { background: #0a2924; box-shadow: none; border-left: 1px solid rgba(184, 149, 79, 0.28); isolation: isolate; }
+.kfs-sb::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background-image: url("../brand/egypt-pattern.svg"); background-size: 160px; opacity: 0.035;
+}
+.kfs-sb__brand { border-bottom: 0; position: relative; padding-bottom: 20px; }
+.kfs-sb__brand::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 12px;
+    border-top: 1px solid #b8954f; border-bottom: 1px solid #b8954f; transform: scaleY(0.5); transform-origin: bottom;
+}
+.kfs-sb__logo { border-radius: 6px; box-shadow: 0 0 0 1px rgba(184, 149, 79, 0.6); }
+.kfs-sb__user { border-radius: 6px; background: rgba(0, 0, 0, 0.12); border-color: rgba(184, 149, 79, 0.28); }
+.kfs-sb__avatar { border-radius: 50%; background: transparent; border: 1px solid #b8954f; color: #d1b574; }
+.kfs-sb__section { display: flex; align-items: center; gap: 8px; color: #b8954f; letter-spacing: 0.6px; }
+.kfs-sb__section::after { content: ""; flex: 1; height: 1px; background: rgba(184, 149, 79, 0.28); }
+.kfs-sb__link { border-radius: 6px; font-size: 14px; font-weight: 500; color: rgba(254, 253, 252, 0.72); }
+.kfs-sb__icon { background: transparent; width: 24px; height: 24px; flex-basis: 24px; color: rgba(209, 181, 116, 0.75); }
+.kfs-sb__link:hover { background: rgba(254, 253, 252, 0.05); }
+.kfs-sb__link.is-active { background: rgba(184, 149, 79, 0.12); font-weight: 700; }
+.kfs-sb__link.is-active::before { right: 0; top: 6px; bottom: 6px; width: 2px; border-radius: 0; background: #b8954f; }
+.kfs-sb__link.is-active .kfs-sb__icon { background: transparent; color: #d1b574; }
+.kfs-sb__footer { border-top-color: rgba(184, 149, 79, 0.28); }
+.kfs-sb__portal, .kfs-sb__logout { border-radius: 6px; }
+.kfs-sb__portal { background: transparent; border: 1px solid rgba(184, 149, 79, 0.5); color: #d1b574; }
+.kfs-sb__portal:hover { background: rgba(184, 149, 79, 0.12); color: #fefdfc; }
+
+.kfs-kpi-head h3 { font-family: "Tajawal", sans-serif; color: #123f35; }
+.kfs-kpi-head__icon { border-radius: 6px; background: #fefdfc; border: 1px solid rgba(184, 149, 79, 0.28); color: #123f35; }
+.kfs-kpi { border-radius: 10px; border-color: rgba(18, 63, 53, 0.12); background: #fefdfc; box-shadow: 0 6px 24px rgba(18, 63, 53, 0.05); }
+.kfs-kpi::before { left: 25%; right: 25%; height: 3px; }
+.kfs-kpi__icon { border-radius: 6px; background: transparent; border: 1px solid rgba(184, 149, 79, 0.28); }
+.kfs-kpi__pct { border-radius: 4px; }
+.kfs-kpi__bar { height: 3px; border-radius: 0; background: #e9e2d2; }
+.kfs-kpi--total { background: #0a2924; }
+.kfs-kpi--total::before { background: #b8954f; }
+.kfs-kpi--done     { --kpi: #237a52; --kpi-soft: #e3f0e9; }
+.kfs-kpi--progress { --kpi: #b27a24; --kpi-soft: #f6ecdc; }
+.kfs-kpi--overdue  { --kpi: #a93232; --kpi-soft: #f6e3e3; }
+.kfs-kpi--pending  { --kpi: #2d6477; --kpi-soft: #e2edf1; }
+.kfs-kpi--halted   { --kpi: #626963; --kpi-soft: #eeede8; }

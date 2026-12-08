@@ -1,0 +1,270 @@
+/* ==========================================================================
+   تذييل الموقع — تصميم جديد (بادئة kf-)
+   ========================================================================== */
+
+.kf {
+    position: relative;
+    margin-top: 0;
+}
+
+/* الجسم الرئيسي */
+.kf-main {
+    position: relative;
+    padding: 72px 0 0;
+    background: var(--kfs-gradient-green);
+    color: var(--kfs-green-100);
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.kf-main::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--kfs-gold-400), transparent);
+}
+
+.kf-main__pattern {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: url("../brand/egypt-pattern.svg");
+    background-size: 180px 180px;
+    opacity: 0.05;
+    filter: invert(1);
+}
+
+.kf-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+    gap: 48px;
+    padding-bottom: 48px;
+}
+
+.kfs .kf-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    color: #fefdfc;
+}
+
+.kf-brand img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.25));
+}
+
+.kf-brand strong {
+    display: block;
+    font-family: var(--kfs-font-head);
+    font-size: 24px;
+    font-weight: 900;
+    line-height: 1.2;
+}
+
+.kf-brand small {
+    display: block;
+    font-size: 13px;
+    color: var(--kfs-gold-300);
+}
+
+.kf-about {
+    margin-top: 18px !important;
+    max-width: 360px;
+    font-size: 14.5px;
+    line-height: 1.95;
+    color: var(--kfs-green-200);
+}
+
+.kf-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.kf-badges span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border: 1px solid rgba(209, 181, 116, 0.28);
+    border-radius: 999px;
+    background: rgba(198, 165, 99, 0.08);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--kfs-gold-300);
+}
+
+.kf-col h5 {
+    position: relative;
+    margin: 0 0 22px;
+    padding-bottom: 12px;
+    font-family: var(--kfs-font-head);
+    font-size: 17px;
+    font-weight: 800;
+    color: #fefdfc;
+}
+
+.kf-col h5::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    bottom: 0;
+    width: 32px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--kfs-gold-400);
+}
+
+.kf-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+}
+
+.kfs .kf-col a {
+    color: var(--kfs-green-200);
+    transition: color 0.2s, transform 0.2s;
+}
+
+.kfs .kf-col a:hover {
+    color: var(--kfs-gold-300);
+}
+
+.kfs .kf-systems a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14.5px;
+}
+
+.kf-systems__icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--kfs-gold-300);
+    transition: background 0.2s;
+}
+
+.kf-systems a:hover .kf-systems__icon {
+    background: rgba(198, 165, 99, 0.18);
+}
+
+.kfs .kf-links a {
+    position: relative;
+    display: inline-block;
+    font-size: 14.5px;
+    padding-inline-start: 14px;
+}
+
+.kfs .kf-links a::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    top: 50%;
+    width: 5px;
+    height: 5px;
+    margin-top: -2.5px;
+    border-radius: 50%;
+    background: var(--kfs-gold-500);
+    opacity: 0.6;
+    transition: opacity 0.2s;
+}
+
+.kfs .kf-links a:hover {
+    transform: translateX(-3px);
+}
+
+.kfs .kf-links a:hover::before {
+    opacity: 1;
+}
+
+.kf-contact li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14.5px;
+    color: var(--kfs-green-200);
+}
+
+.kf-contact__icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid rgba(209, 181, 116, 0.28);
+    color: var(--kfs-gold-300);
+}
+
+/* الشريط السفلي */
+.kf-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 22px;
+    padding: 22px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 13px;
+    color: var(--kfs-green-300);
+}
+
+.kf-bottom__flag {
+    display: inline-flex;
+    flex-direction: column;
+    width: 22px;
+    height: 15px;
+    border-radius: 2px;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15);
+}
+
+.kf-bottom__flag i {
+    flex: 1;
+}
+
+.kf-bottom__flag i:nth-child(1) { background: #b3262b; }
+.kf-bottom__flag i:nth-child(2) { background: #f4f1ea; }
+.kf-bottom__flag i:nth-child(3) { background: #1f1f1f; }
+
+.kfs .kf-top {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin-inline-start: auto;
+    border: 1px solid rgba(209, 181, 116, 0.35);
+    border-radius: 12px;
+    color: var(--kfs-gold-300);
+    transition: background 0.2s, transform 0.2s;
+}
+
+.kfs .kf-top:hover {
+    background: rgba(198, 165, 99, 0.15);
+    color: var(--kfs-gold-300);
+    transform: translateY(-2px);
+}
+
+/* الاستجابة */
+@media (max-width: 1024px) {
+    .kf-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    .kf-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+}

@@ -1,0 +1,4 @@
+<button type="button" class="kl-input__toggle" data-kl-toggle="{{ $for }}" aria-label="إظهار كلمة المرور" aria-pressed="false">
+    <svg class="kl-eye" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.25 12s3.5-6.75 9.75-6.75S21.75 12 21.75 12 18.25 18.75 12 18.75 2.25 12 2.25 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+    <svg class="kl-eye-off" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.75 3.75 20.25 20.25"/><path d="M10.6 5.37A9.6 9.6 0 0 1 12 5.25c6.25 0 9.75 6.75 9.75 6.75a17 17 0 0 1-2.7 3.5M6.6 6.62C3.86 8.36 2.25 12 2.25 12S5.75 18.75 12 18.75a9.3 9.3 0 0 0 4.4-1.1"/><path d="M9.88 9.88a3 3 0 0 0 4.24 4.24"/></svg>
+</button>
